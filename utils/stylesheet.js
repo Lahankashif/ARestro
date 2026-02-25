@@ -13,7 +13,23 @@ export const styles = StyleSheet.create({
     height: 120,
     marginBottom: 20,
     resizeMode: "contain",
-  },input: { width: "90%", borderWidth: 1, borderColor: "#ccc", borderRadius: 8, padding: 12, marginBottom: 15, },
+  },
+  input: {
+    width: "90%",
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 5,
+  },
+  inputLabel: {
+    width: "90%",
+    fontSize: 14,
+    color: "#444",
+    fontWeight: "600",
+    marginBottom: 5,
+    marginTop: 10,
+  },
   title: {
     fontSize: 22,
     fontWeight: "bold",
@@ -114,13 +130,13 @@ export const styles = StyleSheet.create({
 
   // --------------------SIGNUP
 
-    passwordContainer: {
+  passwordContainer: {
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
     borderColor: "#ccc",
     borderRadius: 8,
-    width: "80%",
+    width: "90%",
     marginBottom: 10,
     paddingRight: 10,
   },
@@ -132,102 +148,10 @@ export const styles = StyleSheet.create({
     padding: 5,
   },
 
-  scrollContainer: {
-    flexGrow: 1,
-    justifyContent: 'center',
-  },
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 20,
-    backgroundColor: "#f8f9fa",
-  },
-  logo: {
-    width: 100,
-    height: 100,
-    marginBottom: 30,
-    borderRadius: 10,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    marginBottom: 30,
-    color: "#2c3e50",
-  },
-  input: {
-    width: "100%",
-    height: 50,
-    borderWidth: 1,
-    borderColor: "#ddd",
-    borderRadius: 8,
-    paddingHorizontal: 15,
-    marginBottom: 15,
-    backgroundColor: "white",
-    fontSize: 16,
-  },
-  passwordContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#ddd",
-    borderRadius: 8,
-    width: "100%",
-    marginBottom: 20,
-    backgroundColor: "white",
-  },
-  passwordInput: {
-    flex: 1,
-    padding: 15,
-    fontSize: 16,
-  },
-  eyeButton: {
-    padding: 10,
-  },
-
-  dividerRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    width: "100%",
-    marginBottom: 25,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: "#ddd",
-  },
-  dividerText: {
-    marginHorizontal: 10,
-    color: "#7f8c8d",
-    fontSize: 14,
-  },
-  googleButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#ddd",
-    padding: 15,
-    borderRadius: 8,
-    width: "100%",
-    justifyContent: "center",
-    marginBottom: 30,
-    backgroundColor: "white",
-  },
-  googleIcon: {
-    width: 20,
-    height: 20,
-    marginRight: 10,
-  },
-  googleText: {
-    color: "#2c3e50",
-    fontWeight: "500",
-  },
-  loginRow: {
-    flexDirection: "row",
-    marginTop: 10,
-  },
   loginText: {
-    color: "#ffffffff",
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "bold",
   },
 
 
@@ -236,112 +160,110 @@ export const styles = StyleSheet.create({
   //-----------Customizing page
 
 
-pcontainer: {
-  flex: 1,
-  backgroundColor: "#fff",
-  paddingHorizontal: 20,
-},
+  pcontainer: {
+    flex: 1,
+    backgroundColor: "#fff",
+    paddingHorizontal: 20,
+  },
 
-header: {
-  flexDirection: "row",
-  alignItems: "center",
-  justifyContent: "flex-start",
-  paddingVertical: 10,
-},
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-start",
+    paddingTop: 50,
+    paddingBottom: 10,
+  },
 
-closeBtn: {
-  fontSize: 28,
-  marginRight: 15,
-},
+  closeBtn: {
+    fontSize: 28,
+    marginRight: 15,
+  },
 
-headerTitle: {
-  fontSize: 18,
-  fontWeight: "bold",
-},
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+  },
 
-pizzaImage: {
-  width: "100%",
-  height: 180,
-  resizeMode: "cover",
-  marginVertical: 15,
-  borderRadius: 10,
-},
+  pizzaImage: {
+    width: "100%",
+    height: 180,
+    resizeMode: "cover",
+    marginVertical: 15,
+    borderRadius: 10,
+  },
 
-pizzaTitle: {
-  fontSize: 18,
-  fontWeight: "bold",
-  marginBottom: 5,
-},
+  pizzaTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 5,
+  },
 
-subTitle: {
-  fontSize: 16,
-  fontWeight: "600",
-  marginBottom: 15,
-},
+  subTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    marginBottom: 15,
+  },
 
-toppingRow: {
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
-  marginBottom: 15,
-},
+  toppingRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 15,
+  },
 
-toppingName: {
-  fontSize: 16,
-  fontWeight: "500",
-},
+  toppingName: {
+    fontSize: 16,
+    fontWeight: "500",
+  },
 
-toppingPrice: {
-  fontSize: 14,
-  color: "gray",
-},
+  toppingPrice: {
+    fontSize: 14,
+    color: "gray",
+  },
 
-counterContainer: {
-  flexDirection: "row",
-  alignItems: "center",
-},
+  counterContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
 
-counterBtn: {
-  width: 35,
-  height: 35,
-  borderRadius: 20,
-  backgroundColor: "#f2f2f2",
-  justifyContent: "center",
-  alignItems: "center",
-},
+  counterBtn: {
+    width: 35,
+    height: 35,
+    borderRadius: 20,
+    backgroundColor: "#f2f2f2",
+    justifyContent: "center",
+    alignItems: "center",
+  },
 
-counterText: {
-  fontSize: 18,
-  fontWeight: "bold",
-},
+  counterText: {
+    fontSize: 18,
+    fontWeight: "bold",
+  },
 
-counterValue: {
-  fontSize: 16,
-  marginHorizontal: 10,
-  fontWeight: "600",
-},
+  counterValue: {
+    fontSize: 16,
+    marginHorizontal: 10,
+    fontWeight: "600",
+  },
 
-orderBtn: {
-  backgroundColor: "#ff6600",
-  paddingVertical: 15,
-  borderRadius: 10,
-  alignItems: "center",
-  marginHorizontal: 20,
-  marginBottom: 20,
-  position: "absolute",
-  bottom: 0,
-  left: 0,
-  right: 0,
-},
+  orderBtn: {
+    backgroundColor: "#ff6600",
+    paddingVertical: 15,
+    borderRadius: 10,
+    alignItems: "center",
+    marginHorizontal: 20,
+    marginBottom: 20,
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+  },
 
-orderBtnText: {
-  color: "#fff",
-  fontSize: 16,
-  fontWeight: "bold",
-},
-
-
-
+  orderBtnText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
 
 
 
@@ -349,14 +271,19 @@ orderBtnText: {
 
 
 
-// --------Home 
-hcontainer: {
-  flex: 1,
-  backgroundColor: "#fff",
-},
 
- hheader: {
-    padding: 15,
+
+
+  // --------Home 
+  hcontainer: {
+    flex: 1,
+    backgroundColor: "#fff",
+  },
+
+  hheader: {
+    paddingTop: 50,
+    paddingHorizontal: 15,
+    paddingBottom: 15,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -410,5 +337,5 @@ hcontainer: {
     color: "gray",
     fontSize: 13,
   },
-  
+
 });

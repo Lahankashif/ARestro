@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { styles } from "../utils/stylesheet";
-import {View,  Text,  TextInput,  TouchableOpacity,  Image,  ScrollView,  Alert,} from "react-native";
+import { View, Text, TextInput, TouchableOpacity, Image, ScrollView, Alert, } from "react-native";
 import Feather from 'react-native-vector-icons/Feather';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -36,7 +36,7 @@ const SignUpScreen = ({ navigation }) => {
       setEmail("");
       setPhone("");
       setPassword("");
-console.log(userData);
+      console.log(userData);
       // Navigate to Home or Login
       navigation.navigate("Home");
     } catch (error) {
@@ -53,6 +53,7 @@ console.log(userData);
 
         <Text style={styles.title}>Create an account</Text>
 
+        <Text style={styles.inputLabel}>Username</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter Your Username"
@@ -60,6 +61,7 @@ console.log(userData);
           onChangeText={setUsername}
         />
 
+        <Text style={styles.inputLabel}>Email</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter Your Email"
@@ -69,6 +71,7 @@ console.log(userData);
           autoCapitalize="none"
         />
 
+        <Text style={styles.inputLabel}>Phone Number</Text>
         <TextInput
           style={styles.input}
           placeholder="Enter Your Phone Number"
@@ -77,6 +80,7 @@ console.log(userData);
           onChangeText={setPhone}
         />
 
+        <Text style={styles.inputLabel}>Password</Text>
         {/* Password with eye toggle */}
         <View style={styles.passwordContainer}>
           <TextInput
@@ -92,7 +96,7 @@ console.log(userData);
             style={styles.eyeButton}
           >
             <Feather
-              name = {showPassword ? "eye" : "eye-off"}
+              name={showPassword ? "eye" : "eye-off"}
               size={20}
               color="#434343ff"
             />
@@ -100,7 +104,7 @@ console.log(userData);
         </View>
 
         <TouchableOpacity style={styles.loginButton} onPress={handleSignUp}>
-          <Text style={styles.loginText} 
+          <Text style={styles.loginText}
           >Sign Up</Text>
         </TouchableOpacity>
 

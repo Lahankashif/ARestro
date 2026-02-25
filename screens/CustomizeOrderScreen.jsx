@@ -1,6 +1,8 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, Image, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, Image, ScrollView, Alert } from "react-native";
 import { styles } from "../utils/stylesheet";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import Feather from "react-native-vector-icons/Feather";
 
 const toppingsData = [
   { id: "1", name: "Pepperoni", price: 100 },
@@ -10,7 +12,7 @@ const toppingsData = [
   { id: "5", name: "Green Bell Peppers", price: 100 },
 ];
 
-const CustomizeOrderScreen = () => {
+const CustomizeOrderScreen = ({ navigation }) => {
   const [toppings, setToppings] = useState(
     toppingsData.map(item => ({ ...item, quantity: 0 }))
   );
@@ -33,16 +35,39 @@ const CustomizeOrderScreen = () => {
     );
   };
 
+  const handleAddToCart = async () => {
+    const selectedToppings = toppings.filter(t => t.quantity > 0);
+    const orderItem = {
+      id: "Pizza_" + Date.now(),
+      name: "Classic Pepperoni Pizza",
+      price: 500 + selectedToppings.reduce((sum, t) => sum + (t.price * t.quantity), 0),
+      quantity: 1,
+      toppings: selectedToppings
+    };
+
+    try {
+      const storedCart = await AsyncStorage.getItem("cart");
+      const cart = storedCart ? JSON.parse(storedCart) : [];
+      cart.push(orderItem);
+      await AsyncStorage.setItem("cart", JSON.stringify(cart));
+      Alert.alert("Success", "Added to cart!");
+      navigation.navigate("Home");
+    } catch (error) {
+      console.error(error);
+      Alert.alert("Error", "Failed to add to cart");
+    }
+  };
+
   return (
     <View style={styles.pcontainer}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.closeBtn}>×</Text>
+          <Feather name="arrow-left" size={24} style={styles.closeBtn} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Customize your order</Text>
       </View>
 
-      <View contentContainerStyle={{ paddingBottom: 120 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
         <Image
           source={require("../images/pizza.png")}
           style={styles.pizzaImage}
@@ -75,9 +100,9 @@ const CustomizeOrderScreen = () => {
             </View>
           </View>
         ))}
-      </View>
+      </ScrollView>
 
-      <TouchableOpacity style={styles.orderBtn}>
+      <TouchableOpacity style={styles.orderBtn} onPress={handleAddToCart}>
         <Text style={styles.orderBtnText}>Add to Order</Text>
       </TouchableOpacity>
     </View>

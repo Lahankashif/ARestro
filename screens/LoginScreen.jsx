@@ -144,6 +144,7 @@ const LoginScreen = ({ navigation }) => {
 
       <Text style={styles.title}>Log In</Text>
 
+      <Text style={styles.inputLabel}>Email</Text>
       <TextInput
         style={styles.input}
         placeholder="example@gmail.com"
@@ -152,26 +153,27 @@ const LoginScreen = ({ navigation }) => {
       />
 
 
- <View style={styles.passwordContainer}>
-          <TextInput
-            style={styles.passwordInput}
-            placeholder="Enter Your Password"
-            secureTextEntry={!showPassword}
-            value={password}
-            onChangeText={setPassword}
-            autoCapitalize="none"
+      <Text style={styles.inputLabel}>Password</Text>
+      <View style={styles.passwordContainer}>
+        <TextInput
+          style={styles.passwordInput}
+          placeholder="Enter Your Password"
+          secureTextEntry={!showPassword}
+          value={password}
+          onChangeText={setPassword}
+          autoCapitalize="none"
+        />
+        <TouchableOpacity
+          onPress={() => setShowPassword(!showPassword)}
+          style={styles.eyeButton}
+        >
+          <Feather
+            name={showPassword ? "eye" : "eye-off"}
+            size={20}
+            color="#434343ff"
           />
-          <TouchableOpacity
-            onPress={() => setShowPassword(!showPassword)}
-            style={styles.eyeButton}
-          >
-            <Feather
-              name = {showPassword ? "eye" : "eye-off"}
-              size={20}
-              color="#434343ff"
-            />
-          </TouchableOpacity>
-        </View>
+        </TouchableOpacity>
+      </View>
 
 
       <View style={styles.rowBetween}>

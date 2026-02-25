@@ -52,12 +52,21 @@ const restaurants = [
 ];
 
 const HomeScreen = ({ navigation }) => {
+  const [searchQuery, setSearchQuery] = React.useState("");
+
+  const filteredRestaurants = restaurants.filter((item) =>
+    item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    categories.find(cat => cat.id === item.id)?.title.toLowerCase().includes(searchQuery.toLowerCase()) // Fallback for category search
+  );
+
   return (
     <View style={styles.hcontainer}>
       {/* Header */}
       <View style={styles.hheader}>
         <Text style={styles.headerText}>Find your flavor</Text>
-        <Feather name="shopping-bag" size={22} />
+        <TouchableOpacity onPress={() => navigation.navigate("Cart")}>
+          <Feather name="shopping-bag" size={22} />
+        </TouchableOpacity>
       </View>
 
       {/* Search Bar */}
@@ -66,6 +75,8 @@ const HomeScreen = ({ navigation }) => {
         <TextInput
           placeholder="What are you craving?"
           style={styles.searchInput}
+          value={searchQuery}
+          onChangeText={setSearchQuery}
         />
       </View>
 
@@ -73,22 +84,35 @@ const HomeScreen = ({ navigation }) => {
         {/* Categories */}
         <View style={styles.categories}>
           {categories.map((cat) => (
-            <View key={cat.id} style={styles.categoryItem}>
+            <TouchableOpacity
+              key={cat.id}
+              style={styles.categoryItem}
+              onPress={() => setSearchQuery(cat.title)}
+            >
               <Image source={cat.image} style={{ width: 50, height: 50 }} />
               <Text>{cat.title}</Text>
-            </View>
+            </TouchableOpacity>
           ))}
         </View>
 
         {/* Restaurant List */}
-        {restaurants.map((item) => (
-          <View key={item.id} style={styles.card}>
+        {filteredRestaurants.map((item) => (
+          <TouchableOpacity
+            key={item.id}
+            style={styles.card}
+            onPress={() => navigation.navigate("Customize")}
+          >
             <Image source={item.image} style={styles.cardImage} />
             <Text style={styles.cardTitle}>{item.name}</Text>
             <Text style={styles.cardFee}>{item.fee}</Text>
             <Text style={styles.cardRating}>⭐ {item.rating}</Text>
-          </View>
+          </TouchableOpacity>
         ))}
+        {filteredRestaurants.length === 0 && (
+          <Text style={{ textAlign: 'center', marginTop: 20, color: '#888' }}>
+            No results found for "{searchQuery}"
+          </Text>
+        )}
       </ScrollView>
 
     </View>
